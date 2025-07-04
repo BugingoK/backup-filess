@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Location Tester</title>
+</head>
+<body>
+  <h1>Share your location</h1>
+  <button onclick="getLocation('Customer')">I'm a Customer</button>
+  <button onclick="getLocation('Mama Mboga')">I'm a Mama Mboga</button>
+  <script>
+    function getLocation(userType) {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          fetch('http://localhost:8000/api/locations/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: prompt("Enter your name:"),
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+              is_mama_mboga: userType === 'Mama Mboga'
+            })
+          }).then(resp => resp.json()).then(data => {
+            alert("Location saved: " + JSON.stringify(data, null, 2));
+          });
+        }, function(error) {
+          alert("You must allow location to use this service.");
+        });
+      } else {
+        alert("Geolocation not supported.");
+      }
+    }
+    fetch('/api/nearby-mama-mbogas/?latitude=-1.2921&longitude=36.8219&radius=5')
+  .then(resp => resp.json())
+  .then(data => {
+    console.log(data); // or display it in your page
+  });
+  </script>
+</body>
+</html>
