@@ -1,0 +1,18 @@
+{
+    "sourceFile": "multi_tool_agent/.gitignore",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1757342274715,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1757342274715,
+            "name": "Commit-0",
+            "content": "# Python\n__pycache__/\n*.py[cod]\n*.pyo\n*.pyd\n*.so\n\n# Environment and package\n.env\n.venv/\nvenv/\nenv/\n*.egg-info/\n\n# Jupyter Notebook checkpoints\n.ipynb_checkpoints/\n\n# VSCode\n.vscode/\n\n# Mac\n.DS_Store\n\n# Linux\n*~\n\n# log/history/lh\n.lh\n.lh/\n.history\n.history/\n\n# pytest cache\n.pytest_cache/\n\n# mypy\n.mypy_cache/\n\n# coverage\n.coverage\nhtmlcov/\n.coverage.*\n\n# pip\npip-log.txt\npip-delete-this-directory.txt\n\n# build systems\nbuild/\ndist/\n*.egg\n.eggs/\n\n# Supabase/Cloud/Local config\n.supabase/\n.local/\n\n# node/npm (if using JS/TS tools as well)\nnode_modules/\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\n\n# JetBrains\n.idea/\n\n# OS generated files\nThumbs.db\nehthumbs.db\nDesktop.ini\n\n# GitHub Copilot Labs\n*.copilot/\n\n# Custom: (add/remove as needed)\n# multiagant/ (remove this line if you want to track this folder)"
+        }
+    ]
+}
